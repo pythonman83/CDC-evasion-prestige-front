@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <!-- ============================================================
+       META — Encodage, viewport, SEO
+  ============================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cahier des charges technique de la SPA Évasion Prestige — Version 1 Front-End · Formation DWWM Titre Professionnel Niveau 5 · MODE 83 Draguignan">
+  <meta name="keywords" content="cahier des charges, SPA, single page application, DWWM, titre professionnel, développeur web, MODE 83, Draguignan, Évasion Prestige">
+  <meta name="author" content="Jean-Claude Lugo — MODE 83 Draguignan">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#050507">
+
+  <title>CDC Version 1 — SPA Évasion Prestige | MODE 83</title>
+
+  <!-- ============================================================
+       RESSOURCES EXTERNES
+  ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+  <link rel="icon" type="image/webp" href="images/favicon.webp">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+  <!-- ============================================================
+       STYLES INTÉGRÉS
+  ============================================================ -->
+
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+
+<body>
+
+  <!-- ============================================================
+       BARRE DE PROGRESSION DE LECTURE
+  ============================================================ -->
+  <div id="reading-progress" role="progressbar" aria-label="Progression de lecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <!-- ============================================================
+       LOADER DE PAGE
+  ============================================================ -->
+  <div id="page-loader" role="status" aria-label="Chargement en cours">
+    <div class="loader-brand">MODE <span>83</span></div>
+    <div class="loader-ring" aria-hidden="true"></div>
+    <p class="loader-text">CDC Version 1 · SPA Évasion Prestige</p>
+  </div>
+
+  <!-- ============================================================
+       TABLE DES MATIÈRES LATÉRALE
+  ============================================================ -->
+  <nav class="toc-sidebar" aria-label="Navigation rapide">
+    <button class="toc-dot" data-section="introduction" aria-label="Introduction" title="Introduction"></button>
+    <button class="toc-dot" data-section="architecture" aria-label="Architecture" title="Architecture"></button>
+    <button class="toc-dot" data-section="fonctionnalites" aria-label="Fonctionnalités" title="Fonctionnalités"></button>
+    <button class="toc-dot" data-section="catalogue" aria-label="Catalogue" title="Catalogue"></button>
+    <button class="toc-dot" data-section="utilisateur" aria-label="Système utilisateur" title="Système utilisateur"></button>
+    <button class="toc-dot" data-section="admin" aria-label="Administration" title="Administration"></button>
+    <button class="toc-dot" data-section="stockage" aria-label="Stockage" title="Stockage"></button>
+    <button class="toc-dot" data-section="contraintes" aria-label="Contraintes" title="Contraintes"></button>
+    <button class="toc-dot" data-section="conclusion" aria-label="Conclusion" title="Conclusion"></button>
+  </nav>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-premium fixed-top" role="navigation" aria-label="Navigation principale">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-premium" href="#hero" aria-label="Retour en haut">
+        <img src="images/favicon.png" alt="Logo Évasion Prestige" class="navbar-logo" width="45" height="45" loading="eager">
+        MODE <span>83</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link nav-link-premium" href="#introduction">Introduction</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-premium" href="#architecture">Architecture</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-premium" href="#fonctionnalites">Fonctionnalités</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-premium" href="#utilisateur">Utilisateur</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-premium" href="#admin">Admin</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-premium" href="#contraintes">Contraintes</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <header id="hero" class="hero-section" role="banner" aria-label="Présentation du CDC SPA">
+    <div class="hero-content">
+      <div class="hero-logo-wrapper reveal">
+        <img src="images/favicon.png" alt="Logo Évasion Prestige" class="hero-logo" width="250" height="250" loading="eager">
+      </div>
+      <div class="hero-badge" aria-hidden="true">Version 1 · SPA Front-End · DWWM Niveau 5</div>
+      <h1 class="hero-title">
+        Cahier des charges<br><span class="gold">SPA Évasion Prestige</span>
+      </h1>
+      <p class="hero-subtitle">
+        Documentation technique complète de la Version 1 <br> — Application monopage front-end HTML · CSS · JavaScript
+      </p>
+      <div class="hero-cta">
+        <a href="#introduction" class="btn-gold" aria-label="Découvrir le CDC">
+          <i class="bi bi-arrow-down-circle" aria-hidden="true"></i> Découvrir le projet
+        </a>
+      </div>
+      <!-- Statistiques clés -->
+      <div class="row mt-5 pt-4 g-3 justify-content-center" role="group" aria-label="Chiffres clés">
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-number" data-count="7447" data-suffix="~" aria-label="7447 lignes de code">0</div>
+            <div class="stat-label">Lignes de code</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-number" data-count="3" aria-label="3 fichiers">0</div>
+            <div class="stat-label">Fichiers (HTML · CSS · JS)</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-number" data-count="12" aria-label="12 offres">0</div>
+            <div class="stat-label">Offres de voyage</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-number" data-count="5126" aria-label="5126 lignes JS">0</div>
+            <div class="stat-label">Lignes JavaScript</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       CONTENU PRINCIPAL
+  ============================================================ -->
+  <main role="main" aria-label="Contenu principal du cahier des charges">
+
+
+    <!-- ========================================================
+         01 — INTRODUCTION
+    ======================================================== -->
+    <section id="introduction" class="section-premium" role="region" aria-labelledby="titre-introduction">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-number">01 — Introduction</span>
+          <h2 id="titre-introduction" class="section-title">Présentation de la SPA</h2>
+          <hr class="section-divider" aria-hidden="true">
+          <p class="section-subtitle">Une application monopage professionnelle pour une agence de voyage de luxe</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6 reveal-left" style="color: #fff; font-size: 1.1rem;">
+            <p><strong class="text-gold">Évasion Prestige</strong> est une Single Page Application (SPA) complète simulant le site e-commerce d'une agence de voyage de luxe basée à <strong>Draguignan, dans le Var</strong>. <br> Il s'agit de la <strong>Version 1 — Front-End</strong> du projet fil rouge de la formation DWWM dispensée par MODE 83.</p>
+            <p>L'application est entièrement construite en <strong>HTML5, CSS3 et JavaScript vanilla</strong> (sans framework JS). <br> Elle exploite <strong>Bootstrap 5.3</strong> pour le système de grille et les composants modaux, et utilise <strong>localStorage + IndexedDB</strong> pour la persistance des données côté client.</p>
+            <p>L'ensemble totalise <strong class="text-gold">7 447 lignes de code</strong> réparties sur 3 fichiers principaux : <code>index.html</code> (1 385 lignes), <code>css/styles.css</code> (936 lignes) et <code>js/script.js</code> (5 126 lignes).</p>
+          </div>
+          <div class="col-lg-6 reveal-right">
+            <div class="callout-premium warning">
+              <div class="callout-title"><i class="bi bi-stars" aria-hidden="true"></i> Pourquoi une SPA ?</div>
+              <p class="callout-text"  style="color: #fff; font-size: 1.1rem;">L'architecture SPA offre une expérience utilisateur fluide sans rechargement de page. Toute la navigation, les filtres, le panier, l'authentification et l'administration se déroulent dans une seule page HTML, pilotés par JavaScript. C'est l'architecture dominante des applications web modernes.</p>
+            </div>
+            <div class="callout-premium info">
+              <div class="callout-title"><i class="bi bi-stack" aria-hidden="true"></i> Stack technologique</div>
+              <p class="callout-text"  style="color: #fff; font-size: 1.1rem;"><strong>HTML5</strong> sémantique avec ARIA · <strong>CSS3</strong> avec variables, grilles, animations · <strong>JavaScript ES6+</strong> vanilla · <strong>Bootstrap 5.3.0</strong> (grille + composants) · <strong>Bootstrap Icons 1.11.3</strong> · <strong>Google Fonts</strong> (Playfair Display, Cormorant Garamond, Montserrat) · <strong>localStorage</strong> + <strong>IndexedDB</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         02 — ARCHITECTURE
+    ======================================================== -->
+    <section id="architecture" class="section-premium" role="region" aria-labelledby="titre-architecture">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-number">02 — Architecture du projet</span>
+          <h2 id="titre-architecture" class="section-title">Structure et organisation des fichiers</h2>
+          <hr class="section-divider" aria-hidden="true">
+          <p class="section-subtitle">Une arborescence claire pour un projet de 7 447 lignes</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-5 reveal-left">
+            <div class="card-premium">
+              <h3 class="text-gold mb-3"><i class="bi bi-folder2-open" aria-hidden="true"></i> Arborescence</h3>
+              <div class="code-block" style="font-size: 1.1rem;">
+6-evasion-prestige/<br>
+├── index.html &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--gris-clair)">← 1 385 lignes</span><br>
+├── favicon-32x32.png<br>
+├── favicon.webp<br>
+├── css/<br>
+│&nbsp;&nbsp; └── styles.css &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--gris-clair)">← 936 lignes</span><br>
+├── js/<br>
+│&nbsp;&nbsp; └── script.js &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--gris-clair)">← 5 126 lignes</span><br>
+├── images/<br>
+│&nbsp;&nbsp; ├── offre-01.jpg … offre-15.jpg<br>
+│&nbsp;&nbsp; ├── bresil.png<br>
+│&nbsp;&nbsp; ├── favicon.png / .webp<br>
+│&nbsp;&nbsp; ├── favicon-192x192.png<br>
+│&nbsp;&nbsp; └── apple-touch-icon.png<br>
+└── ressources/<br>
+&nbsp;&nbsp;&nbsp; ├── contenu-de-la-page.txt<br>
+&nbsp;&nbsp;&nbsp; ├── les-offres.txt<br>
+&nbsp;&nbsp;&nbsp; └── Identifiants.txt
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7 reveal-right">
+            <h3 class="mb-3">Rôle de chaque fichier</h3>
+            <div class="table-responsive">
+              <table class="table-premium" style="font-size: 1.1rem; color: #fff !important"; >
+                <thead>
+                  <tr><th>Fichier</th><th>Lignes</th><th>Rôle</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>index.html</strong></td><td>1 385</td><td>Structure sémantique HTML5 complète : hero, catalogue, filtres, fidélité, newsletter, footer, 8 modales (produit, panier, paiement, login, register, admin login, admin edit, admin confirm), offcanvas admin</td></tr>
+                  <tr><td><strong>css/styles.css</strong></td><td>936</td><td>Design system complet : variables CSS, palette or/noir, typographie triple (Playfair + Cormorant + Montserrat), composants, responsive, animations, scrollbar, loader, hero animé</td></tr>
+                  <tr><td><strong>js/script.js</strong></td><td>5 126</td><td>Logique applicative complète : données produits, CRUD, panier, devises, filtres, tri, recherche, authentification, fidélité, newsletter, admin dashboard, IndexedDB pour images</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="mt-4 mb-3">Composants HTML dans index.html</h3>
+            <div class="row g-2">
+              <div class="col-6"><span class="tech-badge"><i class="bi bi-layout-wtf" aria-hidden="true"></i> Hero animé</span></div>
+              <div class="col-6"><span class="tech-badge"><i class="bi bi-grid" aria-hidden="true"></i> Catalogue dynamique</span></div>
+              <div class="col-6"><span class="tech-badge"><i class="bi bi-funnel" aria-hidden="true"></i> Barre filtres + tri</span></div>
+              <div class="col-6"><span class="tech-badge"><i class="bi bi-bag" aria-hidden="true"></i> Panier offcanvas</span></div>
+              <div class="col-6"><span class="tech-badge"><i class="bi bi-award" aria-hidden="true"></i> Section fidélité</span></div>
+              <div class="col-6"><span class="tech-badge"><i class="bi bi-envelope" aria-hidden="true"></i> Newsletter</span></div>
+              <div class="col-6"><span class="tech-badge"><i class="bi bi-shield-lock" aria-hidden="true"></i> 8 modales</span></div>
+              <div class="col-6"><span class="tech-badge"><i class="bi bi-speedometer2" aria-hidden="true"></i> Admin dashboard</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         03 — FONCTIONNALITÉS PRINCIPALES
+    ======================================================== -->
+    <section id="fonctionnalites" class="section-premium" role="region" aria-labelledby="titre-fonctionnalites">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-number">03 — Fonctionnalités principales</span>
+          <h2 id="titre-fonctionnalites" class="section-title">Les modules de l'application</h2>
+          <hr class="section-divider" aria-hidden="true">
+          <p class="section-subtitle">Chaque fonctionnalité simule un comportement professionnel complet</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Navigation -->
+          <div class="col-lg-4 col-md-6 reveal">
+            <div class="card-premium h-100">
+              <div class="feature-icon gold-bg"><i class="bi bi-compass" aria-hidden="true"></i></div>
+              <h3 class="card-title">Navigation SPA</h3>
+              <ul class="list-premium list-check">
+                <li style="font-size: 1.1rem;">Navbar fixe avec scroll-aware (effet au défilement)</li>
+                <li style="font-size: 1.1rem;">Logo animé avec anneaux rotatifs CSS</li>
+                <li style="font-size: 1.1rem;">Liens d'ancrage avec défilement fluide</li>
+                <li style="font-size: 1.1rem;">Ruban défilant (marquee) en CSS pur</li>
+                <li style="font-size: 1.1rem;">Horloge temps réel dans la navbar</li>
+                <li style="font-size: 1.1rem;">Bouton retour en haut avec apparition dynamique</li>
+                <li style="font-size: 1.1rem;">Menu mobile responsive (Bootstrap collapse)</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Recherche & Filtres -->
+          <div class="col-lg-4 col-md-6 reveal" style="transition-delay:0.1s">
+            <div class="card-premium h-100">
+              <div class="feature-icon blue-bg"><i class="bi bi-funnel" aria-hidden="true"></i></div>
+              <h3 class="card-title">Recherche &amp; Filtres</h3>
+              <ul class="list-premium list-check">
+                <li style="font-size: 1.1rem;">Recherche temps réel par nom, marque, description</li>
+                <li style="font-size: 1.1rem;">Filtrage par catégorie (Séjours, Formules, Expériences, Bien-être)</li>
+                <li style="font-size: 1.1rem;">Tri multiples : vedette, prix ↑↓, nom A–Z, nouveautés</li>
+                <li style="font-size: 1.1rem;">Slider budget max avec filtre dynamique</li>
+                <li style="font-size: 1.1rem;">Compteur de résultats en temps réel</li>
+                <li style="font-size: 1.1rem;">Message « Aucun résultat » avec bouton reset</li>
+                <li style="font-size: 1.1rem;">Raccourci clavier Ctrl+K pour focus recherche</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Panier -->
+          <div class="col-lg-4 col-md-6 reveal" style="transition-delay:0.2s">
+            <div class="card-premium h-100">
+              <div class="feature-icon green-bg"><i class="bi bi-bag" aria-hidden="true"></i></div>
+              <h3 class="card-title">Panier d'achat</h3>
+              <ul class="list-premium list-check">
+                <li style="font-size: 1.1rem;">Offcanvas latéral droit (Bootstrap)</li>
+                <li style="font-size: 1.1rem;">Ajout depuis le catalogue ou la modale produit</li>
+                <li style="font-size: 1.1rem;">Sélecteur de quantité avec +/−</li>
+                <li style="font-size: 1.1rem;">Sous-total et total dynamiques</li>
+                <li style="font-size: 1.1rem;">Support multi-devises EUR / USD / CHF</li>
+                <li style="font-size: 1.1rem;">Persistance localStorage (préfixe <code>ep_</code>)</li>
+                <li style="font-size: 1.1rem;">Vider le panier avec confirmation</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Modale Produit -->
+          <div class="col-lg-4 col-md-6 reveal">
+            <div class="card-premium h-100">
+              <div class="feature-icon purple-bg"><i class="bi bi-eye" aria-hidden="true"></i></div>
+              <h3 class="card-title">Fiche produit détaillée</h3>
+              <ul class="list-premium list-check">
+                <li style="font-size: 1.1rem;">Modale plein écran (modal-xl) au clic</li>
+                <li style="font-size: 1.1rem;">Image, marque, nom, référence, prix</li>
+                <li style="font-size: 1.1rem;">Spécifications : durée, voyageurs, inclus, standing, prestations</li>
+                <li style="font-size: 1.1rem;">Description complète de l'offre</li>
+                <li style="font-size: 1.1rem;">Indicateur de stock en temps réel</li>
+                <li style="font-size: 1.1rem;">Sélecteur de quantité intégré</li>
+                <li style="font-size: 1.1rem;">Boutons « Ajouter au panier » et « Favoris »</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Devises -->
+          <div class="col-lg-4 col-md-6 reveal" style="transition-delay:0.1s">
+            <div class="card-premium h-100">
+              <div class="feature-icon cyan-bg"><i class="bi bi-currency-exchange" aria-hidden="true"></i></div>
+              <h3 class="card-title">Système de devises</h3>
+              <ul class="list-premium list-check">
+                <li style="font-size: 1.1rem;">3 devises : EUR (€), USD ($), CHF (CHF)</li>
+                <li style="font-size: 1.1rem;">Taux de conversion : USD ×1.08, CHF ×0.97</li>
+                <li style="font-size: 1.1rem;">Conversion automatique de tous les prix affichés</li>
+                <li style="font-size: 1.1rem;">Sélecteur dans la navbar (boutons)</li>
+                <li style="font-size: 1.1rem;">Symboles adaptés par devise</li>
+                <li style="font-size: 1.1rem;">Persistance du choix en localStorage</li>
+                <li style="font-size: 1.1rem;">Mise à jour catalogue + panier + modale + paiement</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Favoris -->
+          <div class="col-lg-4 col-md-6 reveal" style="transition-delay:0.2s">
+            <div class="card-premium h-100">
+              <div class="feature-icon red-bg"><i class="bi bi-heart" aria-hidden="true"></i></div>
+              <h3 class="card-title">Liste de favoris</h3>
+              <ul class="list-premium list-check">
+                <li style="font-size: 1.1rem;">Bouton cœur sur chaque carte produit</li>
+                <li style="font-size: 1.1rem;">Section dédiée « Ma liste de favoris »</li>
+                <li style="font-size: 1.1rem;">Toggle depuis le catalogue et la modale</li>
+                <li style="font-size: 1.1rem;">Compteur en temps réel dans la navbar</li>
+                <li style="font-size: 1.1rem;">Ajout au panier direct depuis les favoris</li>
+                <li style="font-size: 1.1rem;">Persistance par utilisateur en localStorage</li>
+                <li style="font-size: 1.1rem;">Bouton fermer la liste</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Processus de commande -->
+        <div class="row g-4 mt-4">
+          <div class="col-12 reveal">
+            <div class="card-premium">
+              <h3 class="text-gold mb-3"><i class="bi bi-credit-card" aria-hidden="true"></i> Processus de commande complet</h3>
+              <div class="row g-3">
+                <div class="col-md-3">
+                  <div class="text-center p-3">
+                    <div class="feature-icon gold-bg mx-auto"><i class="bi bi-bag-plus" aria-hidden="true"></i></div>
+                    <h4 style="font-size:1.1rem;margin-top:1.1rem">1. Ajout au panier</h4>
+                    <p style="font-size:1rem;color:var(--gris-clair)">Depuis le catalogue, la modale produit ou les favoris</p>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="text-center p-3">
+                    <div class="feature-icon blue-bg mx-auto"><i class="bi bi-cart-check" aria-hidden="true"></i></div>
+                    <h4 style="font-size:1.1rem;margin-top:0.75rem">2. Validation panier</h4>
+                    <p style="font-size:1rem;color:var(--gris-clair)">Offcanvas avec récapitulatif, quantités et total en devise choisie</p>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="text-center p-3">
+                    <div class="feature-icon green-bg mx-auto"><i class="bi bi-person-vcard" aria-hidden="true"></i></div>
+                    <h4 style="font-size:1.1rem;margin-top:0.75rem">3. Formulaire paiement</h4>
+                    <p style="font-size:1rem;color:var(--gris-clair)">Prénom, nom, email, adresse, ville, CP avec validation</p>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="text-center p-3">
+                    <div class="feature-icon purple-bg mx-auto"><i class="bi bi-check-circle" aria-hidden="true"></i></div>
+                    <h4 style="font-size:1.1rem;margin-top:0.75rem">4. Confirmation</h4>
+                    <p style="font-size:1rem;color:var(--gris-clair)">Modale de succès + points fidélité crédités + panier vidé</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         04 — CATALOGUE DES 12 OFFRES
+    ======================================================== -->
+    <section id="catalogue" class="section-premium" role="region" aria-labelledby="titre-catalogue">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-number">04 — Catalogue des offres</span>
+          <h2 id="titre-catalogue" class="section-title">12 offres de voyage de luxe</h2>
+          <hr class="section-divider" aria-hidden="true">
+          <p class="section-subtitle">Réparties en 4 catégories avec badges, stock et descriptions détaillées</p>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-md-3 reveal"><span class="tech-badge"><i class="bi bi-sun" aria-hidden="true"></i> Séjours (3)</span></div>
+          <div class="col-md-3 reveal"><span class="tech-badge"><i class="bi bi-box" aria-hidden="true"></i> Formules (3)</span></div>
+          <div class="col-md-3 reveal"><span class="tech-badge"><i class="bi bi-stars" aria-hidden="true"></i> Expériences (3)</span></div>
+          <div class="col-md-3 reveal"><span class="tech-badge"><i class="bi bi-heart-pulse" aria-hidden="true"></i> Bien-être (3)</span></div>
+        </div>
+
+        <div class="reveal">
+          <div class="table-responsive">
+            <table class="table-premium">
+              <thead>
+                <tr><th>#</th><th>Offre</th><th>Réf.</th><th>Catégorie</th><th>Prix</th><th>Badge</th><th>Stock</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td><strong>Séjour Côte d'Azur</strong></td><td>EP-SEJ-001</td><td>Séjour</td><td>1 890 €</td><td>Bestseller</td><td>12</td></tr>
+                <tr><td>2</td><td><strong>Safari Premium Kenya</strong></td><td>EP-SEJ-002</td><td>Séjour</td><td>4 950 €</td><td>Exclusif</td><td>6</td></tr>
+                <tr><td>3</td><td><strong>Escapade Maldives</strong></td><td>EP-SEJ-003</td><td>Séjour</td><td>6 200 €</td><td>Exclusif</td><td>4</td></tr>
+                <tr><td>4</td><td><strong>Conciergerie Annuelle</strong></td><td>EP-FOR-001</td><td>Formule</td><td>2 990 €</td><td>Bestseller</td><td>50</td></tr>
+                <tr><td>5</td><td><strong>Pack 3 City Breaks</strong></td><td>EP-FOR-002</td><td>Formule</td><td>1 490 €</td><td>Promo</td><td>20</td></tr>
+                <tr><td>6</td><td><strong>Dégustation Grands Crus</strong></td><td>EP-EXP-001</td><td>Expérience</td><td>290 €</td><td>Nouveau</td><td>15</td></tr>
+                <tr><td>7</td><td><strong>Vol Hélicoptère Côte d'Azur</strong></td><td>EP-EXP-002</td><td>Expérience</td><td>450 €</td><td>Exclusif</td><td>8</td></tr>
+                <tr><td>8</td><td><strong>Croisière Caraïbes VIP</strong></td><td>EP-EXP-003</td><td>Expérience</td><td>3 800 €</td><td>Nouveau</td><td>10</td></tr>
+                <tr><td>9</td><td><strong>Cure Thalasso Prestige</strong></td><td>EP-WEL-001</td><td>Bien-être</td><td>890 €</td><td>Bestseller</td><td>18</td></tr>
+                <tr><td>10</td><td><strong>Retraite Yoga Bali</strong></td><td>EP-WEL-002</td><td>Bien-être</td><td>2 450 €</td><td>—</td><td>8</td></tr>
+                <tr><td>11</td><td><strong>Hammam &amp; Spa Marrakech</strong></td><td>EP-WEL-003</td><td>Bien-être</td><td>690 €</td><td>—</td><td>14</td></tr>
+                <tr><td>12</td><td><strong>Carte Cadeau Évasion</strong></td><td>EP-FOR-003</td><td>Formule</td><td>500 €</td><td>Nouveau</td><td>99</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout-premium warning mt-4 reveal">
+          <div class="callout-title"><i class="bi bi-database" aria-hidden="true"></i> Structure de données d'une offre</div>
+          <p class="callout-text">Chaque offre est un objet JavaScript contenant : <code>id</code>, <code>brand</code>, <code>name</code>, <code>ref</code>, <code>price</code>, <code>category</code>, <code>badge</code>, <code>img</code>, <code>diameter</code> (durée), <code>movement</code> (voyageurs), <code>power</code> (inclus), <code>waterproof</code> (standing), <code>material</code> (prestations), <code>stock</code>, <code>new</code>, <code>featured</code>, <code>active</code>, <code>desc</code>.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         05 — SYSTÈME UTILISATEUR
+    ======================================================== -->
+    <section id="utilisateur" class="section-premium" role="region" aria-labelledby="titre-utilisateur">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-number">05 — Système utilisateur</span>
+          <h2 id="titre-utilisateur" class="section-title">Authentification &amp; Fidélité</h2>
+          <hr class="section-divider" aria-hidden="true">
+          <p class="section-subtitle">Inscription, connexion, profil utilisateur et programme Club Évasion</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Auth -->
+          <div class="col-lg-6 reveal-left">
+            <h3 class="mb-3 h4"><i class="bi bi-person-lock text-gold" aria-hidden="true"></i> Authentification</h3>
+            <ul class="list-premium list-check">
+              <li style="font-size: 1.1rem;"><strong>Inscription</strong> : prénom, nom, email, mot de passe (min 6 caractères), confirmation mot de passe</li>
+              <li style="font-size: 1.1rem;"><strong>Connexion</strong> : email + mot de passe avec toggle visibilité</li>
+              <li style="font-size: 1.1rem;"><strong>Mots de passe hashés</strong> via fonction <code>hashPassword()</code></li>
+              <li style="font-size: 1.1rem;"><strong>Session persistante</strong> via <code>localStorage</code> (clé <code>ep_session</code>)</li>
+              <li style="font-size: 1.1rem;"><strong>Restauration automatique</strong> de la session au rechargement</li>
+              <li style="font-size: 1.1rem;"><strong>Déconnexion</strong> avec nettoyage de session et reset de l'UI</li>
+              <li style="font-size: 1.1rem;"><strong>Menu utilisateur</strong> en dropdown (nom, email, Club Évasion, déconnexion)</li>
+            </ul>
+
+            <div class="callout-premium info mt-3">
+              <div class="callout-title h4"><i class="bi bi-people" aria-hidden="true"></i> Comptes de test</div>
+              <p class="callout-text">
+                <strong>Admin :</strong> admin@evasion-prestige.fr / EvasionAdmin2025!<br>
+                <strong>Client 1 :</strong> ljc832016@gmail.com / Pythonman83@+<br>
+                <strong>Client 2 :</strong> raphael2026@gmail.com / RaphaelRichelieu2026!<br>
+                <strong>Client 3 :</strong> marie2126@gmail.com / MarieTrinti2026!
+              </p>
+            </div>
+          </div>
+
+          <!-- Fidélité -->
+          <div class="col-lg-6 reveal-right">
+            <h3 class="mb-3"><i class="bi bi-award text-gold" aria-hidden="true"></i> Programme Club Évasion</h3>
+            <p>Le programme de fidélité à 4 niveaux avec barre de progression, remises et avantages exclusifs :</p>
+            <div class="table-responsive mt-3">
+              <table class="table-premium">
+                <thead>
+                  <tr><th>Niveau</th><th>Points</th><th>Remise</th><th>Avantages clés</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong style="color:#CD7F32">Bronze</strong></td><td>0+</td><td>0%</td><td>Conciergerie, 1 surclassement, early check-in</td></tr>
+                  <tr><td><strong style="color:#C0C0C0">Silver</strong></td><td>500+</td><td>5%</td><td>Transfert aéroport offert, 1 nuit offerte/an</td></tr>
+                  <tr><td><strong style="color:var(--gold-primary)">Gold</strong></td><td>2 000+</td><td>10%</td><td>Ventes privées, surclassement suite/an</td></tr>
+                  <tr><td><strong style="color:#E5E4E2">Platinum</strong></td><td>5 000+</td><td>15%</td><td>Spa offert, lounges aéroport illimités</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout-premium success mt-3">
+              <div class="callout-title"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Données utilisateur persistées</div>
+              <p class="callout-text">Chaque utilisateur dispose d'un profil localStorage contenant : points, commandes, cadeau, panier, favoris, historique. Clé : <code>ep_user_{email}</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="row g-4 mt-4">
+          <div class="col-12 reveal">
+            <div class="card-premium">
+              <h3 class="text-gold mb-3"><i class="bi bi-envelope-heart" aria-hidden="true"></i> Newsletter « Les Inspirations Voyage »</h3>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <ul class="list-premium list-check">
+                    <li style="font-size: 1.1rem;">Formulaire d'inscription avec validation email</li>
+                    <li style="font-size: 1.1rem;">Anti-doublon : détection des emails déjà inscrits</li>
+                    <li style="font-size: 1.1rem;">Messages de confirmation/erreur dynamiques</li>
+                    <li style="font-size: 1.1rem;">Liste des abonnés visible pour l'admin</li>
+                  </ul>
+                </div>
+                <div class="col-md-6">
+                  <ul class="list-premium list-check">
+                    <li style="font-size: 1.1rem;">Compteur d'abonnés en temps réel</li>
+                    <li style="font-size: 1.1rem;">Bouton de désinscription par email</li>
+                    <li style="font-size: 1.1rem;">Persistance en localStorage (clé <code>ep_subscribers</code>)</li>
+                    <li style="font-size: 1.1rem;">Section intégrée dans le footer</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         06 — ADMINISTRATION
+    ======================================================== -->
+    <section id="admin" class="section-premium" role="region" aria-labelledby="titre-admin">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-number">06 — Back-office administrateur</span>
+          <h2 id="titre-admin" class="section-title">Tableau de bord d'administration</h2>
+          <hr class="section-divider" aria-hidden="true">
+          <p class="section-subtitle">Gestion complète des membres, du catalogue et des commandes</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- KPIs -->
+          <div class="col-lg-6 reveal-left">
+            <h3 class="mb-3"><i class="bi bi-graph-up text-gold" aria-hidden="true"></i> Statistiques en temps réel (KPI)</h3>
+            <p>Le dashboard offcanvas plein écran affiche des indicateurs de performance calculés dynamiquement :</p>
+            <ul class="list-premium list-arrow">
+              <li style="font-size: 1.1rem;">Nombre total de membres inscrits</li>
+              <li style="font-size: 1.1rem;">Total des commandes enregistrées</li>
+              <li style="font-size: 1.1rem;">Chiffre d'affaires cumulé</li>
+              <li style="font-size: 1.1rem;">Points fidélité distribués</li>
+              <li style="font-size: 1.1rem;">Nombre d'abonnés newsletter</li>
+              <li style="font-size: 1.1rem;">Répartition par niveau de fidélité (Bronze, Silver, Gold, Platinum)</li>
+            </ul>
+          </div>
+
+          <!-- Gestion membres -->
+          <div class="col-lg-6 reveal-right">
+            <h3 class="mb-3"><i class="bi bi-people text-gold" aria-hidden="true"></i> Gestion des membres</h3>
+            <ul class="list-premium list-check">
+              <li style="font-size: 1.1rem;"><strong>Tableau complet</strong> : nom, email, public, points, réservations, statut</li>
+              <li style="font-size: 1.1rem;"><strong>Recherche</strong> en temps réel par nom ou email</li>
+              <li style="font-size: 1.1rem;"><strong>Modifier</strong> : prénom, nom, email, points, commandes (modale dédiée)</li>
+              <li style="font-size: 1.1rem;"><strong>Activer / Désactiver</strong> un compte membre</li>
+              <li style="font-size: 1.1rem;"><strong>Supprimer</strong> avec overlay de confirmation et suppression irréversible</li>
+              <li style="font-size: 1.1rem;"><strong>Horloge admin</strong> en temps réel dans l'en-tête</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Gestion catalogue -->
+        <div class="row g-4 mt-4">
+          <div class="col-lg-6 reveal-left">
+            <h3 class="mb-3"><i class="bi bi-box-seam text-gold" aria-hidden="true"></i> Gestion du catalogue</h3>
+            <ul class="list-premium list-check">
+              <li style="font-size: 1.1rem;"><strong>Tableau des offres</strong> : photo, nom, catégorie, prix, stock, statut</li>
+              <li style="font-size: 1.1rem;"><strong>Créer une offre</strong> : formulaire complet avec upload image (fichier ou URL)</li>
+              <li style="font-size: 1.1rem;"><strong>Modifier une offre</strong> : pré-remplissage du formulaire avec données existantes</li>
+              <li style="font-size: 1.1rem;"><strong>Supprimer une offre</strong> : confirmation + suppression du catalogue et d'IndexedDB</li>
+              <li style="font-size: 1.1rem;"><strong>Activer / Masquer</strong> une offre du catalogue public</li>
+              <li style="font-size: 1.1rem;"><strong>Mise à jour du stock</strong> directement dans le tableau</li>
+              <li style="font-size: 1.1rem;"><strong>Badges</strong> : bestseller, exclusif, nouveau, promo</li>
+            </ul>
+          </div>
+
+          <!-- Commandes -->
+          <div class="col-lg-6 reveal-right">
+            <h3 class="mb-3"><i class="bi bi-receipt text-gold" aria-hidden="true"></i> Commandes récentes</h3>
+            <ul class="list-premium list-check">
+              <li style="font-size: 1.1rem;">Tableau de toutes les commandes enregistrées</li>
+              <li style="font-size: 1.1rem;">Colonnes : numéro, client, email, date, montant, points</li>
+              <li style="font-size: 1.1rem;">Données collectées depuis tous les profils utilisateur</li>
+              <li style="font-size: 1.1rem;">Persistance en localStorage par profil</li>
+            </ul>
+
+            <div class="callout-premium danger mt-3">
+              <div class="callout-title"><i class="bi bi-shield-lock" aria-hidden="true"></i> Accès sécurisé</div>
+              <p class="callout-text">L'accès admin nécessite une authentification séparée (badge « A » dans la navbar). Les identifiants sont : <strong>admin@evasion-prestige.fr</strong> / <strong>EvasionAdmin2025!</strong>. La déconnexion admin est indépendante de la session utilisateur.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         07 — STOCKAGE & PERSISTANCE
+    ======================================================== -->
+    <section id="stockage" class="section-premium" role="region" aria-labelledby="titre-stockage">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-number">07 — Stockage &amp; Persistance</span>
+          <h2 id="titre-stockage" class="section-title">LocalStorage &amp; IndexedDB</h2>
+          <hr class="section-divider" aria-hidden="true">
+          <p class="section-subtitle">Toutes les données persistent côté client sans aucun serveur</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6 reveal-left">
+            <h3 class="mb-3"><i class="bi bi-hdd text-gold" aria-hidden="true"></i> Clés localStorage (préfixe <code>ep_</code>)</h3>
+            <div class="table-responsive">
+              <table class="table-premium">
+                <thead ><tr><th>Clé</th><th>Contenu</th></tr></thead>
+                <tbody>
+                  <tr style="font-size: 1.1rem;"><td><code style="font-size: 1.1rem;">ep_products</code></td><td>Catalogue complet (JSON)</td></tr>
+                  <tr style="font-size: 1.1rem;"><td><code style="font-size: 1.1rem;">ep_cart</code></td><td>Panier actif (tableau d'objets)</td></tr>
+                  <tr style="font-size: 1.1rem;"><td><code style="font-size: 1.1rem;">ep_wishlist</code></td><td>Favoris (tableau d'IDs)</td></tr>
+                  <tr style="font-size: 1.1rem;"><td><code style="font-size: 1.1rem;">ep_currency</code></td><td>Devise choisie (EUR/USD/CHF)</td></tr>
+                  <tr style="font-size: 1.1rem;"><td><code style="font-size: 1.1rem;">ep_session</code></td><td>Email de l'utilisateur connecté</td></tr>
+                  <tr style="font-size: 1.1rem;"><td><code style="font-size: 1.1rem;">ep_users</code></td><td>Tableau des utilisateurs inscrits</td></tr>
+                  <tr style="font-size: 1.1rem;"><td><code style="font-size: 1.1rem;">ep_subscribers</code></td><td>Emails newsletter</td></tr>
+                  <tr style="font-size: 1.1rem;"><td><code style="font-size: 1.1rem;">ep_orders</code></td><td>Historique des commandes</td></tr>
+                  <tr style="font-size: 1.1rem;"><td><code style="font-size: 1.1rem;">ep_user_{email}</code></td><td>Profil complet par utilisateur</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col-lg-6 reveal-right">
+            <h3 class="mb-3"><i class="bi bi-database text-gold" aria-hidden="true"></i> IndexedDB pour les images</h3>
+            <p>Les images uploadées par l'admin sont stockées en base64 dans IndexedDB (pas dans localStorage, trop limité en taille) :</p>
+            <ul class="list-premium list-arrow">
+              <li style="font-size: 1.1rem;"><strong>Base</strong> : <code>ep_images_db</code> (version 1)</li>
+              <li style="font-size: 1.1rem;"><strong>Object Store</strong> : <code>images</code> (clé : ID produit)</li>
+              <li style="font-size: 1.1rem;"><strong>Opérations</strong> : <code>saveImage()</code>, <code>loadImage()</code>, <code>loadAllImages()</code>, <code>deleteImage()</code>, <code>saveBatch()</code></li>
+              <li style="font-size: 1.1rem;"><strong>Marqueur</strong> : préfixe <code>idb:</code> dans le champ <code>img</code> du produit</li>
+              <li style="font-size: 1.1rem;"><strong>Hydratation</strong> : fonction <code>hydrateProductImages()</code> au démarrage</li>
+            </ul>
+
+            <div class="callout-premium warning mt-3">
+              <div class="callout-title"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Cycle de vie des données</div>
+              <p class="callout-text">Au chargement, <code>loadProducts()</code> vérifie si le localStorage contient un catalogue. Si oui, il le charge ; sinon, il initialise avec <code>PRODUCTS_SEED</code> (12 offres par défaut). <code>hydrateProductImages()</code> remplace ensuite les marqueurs <code>idb:</code> par les base64 réels.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         08 — CONTRAINTES TECHNIQUES
+    ======================================================== -->
+    <section id="contraintes" class="section-premium" role="region" aria-labelledby="titre-contraintes">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-number">08 — Contraintes techniques</span>
+          <h2 id="titre-contraintes" class="section-title">Design, accessibilité &amp; performance</h2>
+          <hr class="section-divider" aria-hidden="true">
+          <p class="section-subtitle">Exigences qualité pour une application professionnelle</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Design -->
+          <div class="col-lg-4 reveal">
+            <div class="card-premium h-100">
+              <div class="card-icon"><i class="bi bi-palette" aria-hidden="true"></i></div>
+              <h3 class="card-title">Design system</h3>
+              <ul class="list-premium list-arrow">
+                <li style="font-size: 1.1rem;"><strong>Palette</strong> : or luxe #C9A84C / #E8C96B / #8B6914 sur fond obsidien #0A0A0B</li>
+                <li style="font-size: 1.1rem;"><strong>Typographie</strong> : Playfair Display (titres), Cormorant Garamond (accents), Montserrat (corps)</li>
+                <li style="font-size: 1.1rem;"><strong>Variables CSS</strong> : 20+ tokens de design</li>
+                <li style="font-size: 1.1rem;"><strong>Composants</strong> : boutons or/outline, cartes, badges, toasts, modales</li>
+                <li style="font-size: 1.1rem;"><strong>Texture grain</strong> SVG en background</li>
+                <li style="font-size: 1.1rem;"><strong>Animations</strong> : hero avec anneaux rotatifs, sparkles CSS, fade-in/up/down</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Accessibilité -->
+          <div class="col-lg-4 reveal" style="transition-delay:0.1s">
+            <div class="card-premium h-100">
+              <div class="card-icon"><i class="bi bi-universal-access" aria-hidden="true"></i></div>
+              <h3 class="card-title">Accessibilité WCAG</h3>
+              <ul class="list-premium list-arrow">
+                <li style="font-size: 1.1rem;">Attributs <code>role</code> sur toutes les sections</li>
+                <li style="font-size: 1.1rem;"><code>aria-label</code>, <code>aria-labelledby</code>, <code>aria-describedby</code></li>
+                <li style="font-size: 1.1rem;"><code>aria-live="polite"</code> pour les compteurs dynamiques</li>
+                <li style="font-size: 1.1rem;"><code>aria-expanded</code>, <code>aria-haspopup</code>, <code>aria-modal</code></li>
+                <li style="font-size: 1.1rem;"><code>aria-pressed</code> sur les filtres toggle</li>
+                <li style="font-size: 1.1rem;">Balises sémantiques : <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;footer&gt;</code></li>
+                <li>Navigation clavier (tabindex, rôles menubar/menuitem)</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Performance -->
+          <div class="col-lg-4 reveal" style="transition-delay:0.2s">
+            <div class="card-premium h-100">
+              <div class="card-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></div>
+              <h3 class="card-title">Performance &amp; SEO</h3>
+              <ul class="list-premium list-arrow">
+                <li style="font-size: 1.1rem;">Objectif <strong>Lighthouse 100/100</strong> sur les 4 critères</li>
+                <li style="font-size: 1.1rem;">Responsive mobile-first</li>
+                <li style="font-size: 1.1rem;">Meta description, keywords, author, robots</li>
+                <li style="font-size: 1.1rem;">Open Graph (<code>og:title</code>)</li>
+                <li style="font-size: 1.1rem;">Favicons multi-formats (PNG, WebP, Apple Touch)</li>
+                <li style="font-size: 1.1rem;"><code>loading="eager"</code> sur images critiques</li>
+                <li style="font-size: 1.1rem;"><code>decoding="async"</code> sur le logo hero</li>
+                <li style="font-size: 1.1rem;">Mode strict JavaScript (<code>'use strict'</code>)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grille d'évaluation -->
+        <div class="row g-4 mt-4">
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="card-premium h-100 text-center">
+              <div class="card-icon"><i class="bi bi-code-slash" aria-hidden="true"></i></div>
+              <h3 class="card-title">Qualité du code</h3>
+              <p class="card-text">Code propre, structuré, indenté et commenté. Variables explicites. Sections clairement séparées.</p>
+              <div class="progress-premium mt-3" role="progressbar" aria-label="Importance : 95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar-gold" data-width="95%"></div>
+              </div>
+              <small class="text-gold mt-1 d-block">Importance : 95%</small>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 reveal" style="transition-delay:0.1s">
+            <div class="card-premium h-100 text-center">
+              <div class="card-icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></div>
+              <h3 class="card-title">Architecture SPA</h3>
+              <p class="card-text">Séparation HTML/CSS/JS. Fonctions modulaires. LocalStorage + IndexedDB bien structurés.</p>
+              <div class="progress-premium mt-3" role="progressbar" aria-label="Importance : 90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar-gold" data-width="90%"></div>
+              </div>
+              <small class="text-gold mt-1 d-block">Importance : 90%</small>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 reveal" style="transition-delay:0.2s">
+            <div class="card-premium h-100 text-center">
+              <div class="card-icon"><i class="bi bi-phone" aria-hidden="true"></i></div>
+              <h3 class="card-title">Expérience utilisateur</h3>
+              <p class="card-text">Interface fluide, responsive. Animations légères, feedback utilisateur clair, design premium.</p>
+              <div class="progress-premium mt-3" role="progressbar" aria-label="Importance : 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar-gold" data-width="85%"></div>
+              </div>
+              <small class="text-gold mt-1 d-block">Importance : 85%</small>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 reveal" style="transition-delay:0.3s">
+            <div class="card-premium h-100 text-center">
+              <div class="card-icon"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i></div>
+              <h3 class="card-title">Déploiement</h3>
+              <p class="card-text">Le projet doit être fonctionnel immédiatement. Ouverture directe dans le navigateur, sans serveur.</p>
+              <div class="progress-premium mt-3" role="progressbar" aria-label="Importance : 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar-gold" data-width="80%"></div>
+              </div>
+              <small class="text-gold mt-1 d-block">Importance : 80%</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         09 — CONCLUSION
+    ======================================================== -->
+    <section id="conclusion" class="section-premium" role="region" aria-labelledby="titre-conclusion">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-number">09 — Conclusion</span>
+          <h2 id="titre-conclusion" class="section-title">Une application complète à maîtriser</h2>
+          <hr class="section-divider" aria-hidden="true">
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center reveal">
+            <p class="lead" style="font-family: var(--font-elegant); font-size: 1.4rem; font-style: italic; color: var(--gris-clair);">
+              « 7 447 lignes de code, 12 offres, 4 systèmes imbriqués — chaque fonction est une compétence que vous ajoutez à votre arsenal professionnel. »
+            </p>
+
+            <div class="section-ornament my-4" aria-hidden="true"><i class="bi bi-diamond-fill"></i></div>
+
+            <p>La SPA <strong class="text-gold">Évasion Prestige Version 1</strong> constitue un projet front-end complet et ambitieux. En la reconstruisant de zéro, vous maîtriserez le <strong>HTML sémantique</strong>, le <strong>CSS moderne</strong> avec variables et animations, et le <strong>JavaScript avancé</strong> avec gestion d'état, persistance des données, et interactions complexes.</p>
+
+            <p>Ce projet couvre l'intégralité des compétences front-end attendues pour le titre professionnel DWWM : recherche et filtrage, panier d'achat, système d'authentification, programme de fidélité, newsletter, back-office d'administration, et multi-devises. Chaque fonctionnalité est une brique essentielle du métier de <strong>développeur web</strong>.</p>
+
+            <p>La <strong class="text-gold">Version 2 (Full-Stack MVC)</strong> reprendra cette même identité visuelle et ces mêmes fonctionnalités, mais avec un back-end PHP/PDO, une base de données MySQL et une architecture Modèle-Vue-Contrôleur. L'objectif : obtenir deux applications visuellement identiques, mais techniquement différentes.</p>
+
+            <p class="mt-4"><strong class="text-gold" style="font-size: 1.2rem;">Votre voyage commence maintenant.</strong></p>
+
+            <div class="section-ornament my-4" aria-hidden="true"><i class="bi bi-diamond-fill"></i></div>
+
+            <div class="mt-4">
+              <a href="#hero" class="btn-outline-gold" aria-label="Revenir au début">
+                <i class="bi bi-arrow-up-circle" aria-hidden="true"></i>
+                Revenir au début
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer-premium" role="contentinfo" aria-label="Pied de page">
+    <div class="container">
+      <div class="footer-brand">MODE <span>83</span></div>
+      <p class="footer-text">Centre de formation au numérique · Draguignan, Var</p>
+      <p class="footer-text">Formation DWWM — Titre Professionnel Niveau 5</p>
+      <hr class="footer-divider" aria-hidden="true">
+      <p class="footer-text" style="font-size: 0.85rem; color: #8E8E99;">
+        CDC Version 1 · SPA Front-End « Évasion Prestige »<br>
+        Conçu avec <i class="bi bi-heart-fill text-gold" aria-hidden="true"></i> par Jean-Claude Lugo — MODE 83
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       BOUTON RETOUR EN HAUT
+  ============================================================ -->
+  <button id="btn-top" aria-label="Retour en haut de page" title="Retour en haut">
+    <i class="bi bi-chevron-up" aria-hidden="true"></i>
+  </button>
+
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js" defer></script>
+
+  <script src="js/script.js" defer></script>
+  
+
+</body>
+</html>
